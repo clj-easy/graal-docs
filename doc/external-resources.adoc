@@ -12,6 +12,7 @@
 * https://github.com/retrogradeorbit/bootleg[bootleg]. Simple template processing command line tool to help build static websites.
 * https://github.com/borkdude/clj-kondo[clj-kondo]. A linter for Clojure code that sparks joy.
 * https://github.com/weavejester/cljfmt[cljfmt]. A tool for formatting Clojure code
+* https://github.com/tanrax/cljfx-native-image[cljfx-native-image]. A minimal cljfx (JavaFX) desktop app compiled with GraalVM native-image for macOS, Linux and Windows.
 * https://github.com/greglook/cljstyle[cljstyle]. A tool for formatting Clojure code
 * https://github.com/borkdude/cljtree-graalvm[cljtree-graalvm]. Tree version in Clojure built with GraalVM.
 * https://github.com/taylorwood/clojurl[clojurl]. An example Clojure CLI HTTP/S client using GraalVM native image.
@@ -23,6 +24,7 @@
 * https://github.com/retrogradeorbit/graal-native-image-jni[graal-native-image-jni]. Smallest JNI example with GraalVM native-image.
 * https://github.com/borkdude/jet[jet]. CLI to transform between JSON, EDN and Transit.
 * https://github.com/stathissideris/optikon[optikon]. Command-line wrapper for the powerful vega visualization JS libraries.
+* https://git.andros.dev/org-social/desktop[Org Social desktop]. A desktop client for the Org Social network, built with cljfx (JavaFX) and released as native executables for macOS, Linux and Windows.
 * https://github.com/leafclick/pgmig[PGMig]. Standalone PostgreSQL Migration Runner based on Migratus.
 * https://github.com/eraserhd/rep[rep]. A single-shot nREPL client designed for shell invocation.
 * https://github.com/epiccastle/spire[spire]. A Clojure domain specific language tailored to idempotently orchestrate machines in parallel over SSH.
@@ -62,6 +64,7 @@ Also see https://github.com/BrunoBonacci/graalvm-clojure[BrunoBonacci/graalvm-cl
 * https://yyhh.org/blog/2021/02/writing-c-code-in-javaclojure-graalvm-specific-programming/[Huahai - Writing C code in Java/Clojure: GraalVM specific programming]
 * http://insideclojure.org/2019/04/19/journal/#clojure-1101[Alex Miller, _Inside Clojure - Journal 2019.16_]
 * http://www.alysbrooks.com/using-graal-on-a-small-but-real-clojure-application.html[Alys Brooks, _Using Graal on a Small-But-Real Clojure Application_]
+* https://en.andros.dev/blog/c5795b91/native-desktop-apps-with-clojure-cljfx-and-graalvm-macos-linux-and-windows/[Andros Fenollosa, _Native desktop apps with Clojure, cljfx and GraalVM (macOS, Linux and Windows)_]
 * https://www.astrecipes.net/blog/2018/07/20/cmd-line-apps-with-clojure-and-graalvm/[AstRecipes, _Command-line apps with Clojure and GraalVM: 300x better start-up times_]
 * https://github.com/BrunoBonacci/graalvm-clojure[Bruno Bonacci, _An exploration of Clojure libraries that can produce native images under GraalVM_]
 * https://nextjournal.com/kommen/clojure-berlin-prosemirror-transforms-with-graalvm-and-clojure[Dieter Komendera, _Clojure Berlin: ProseMirror Transforms with GraalVM and Clojure_]
