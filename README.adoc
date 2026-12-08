@@ -678,6 +678,26 @@ Load command 9
       sdk 12.3
 ----
 
+=== JavaFX and cljfx
+
+Desktop apps with JavaFX, or https://github.com/cljfx/cljfx[cljfx] on top of it, can be compiled with `native-image` for macOS, Linux and Windows.
+A few things differ from a command line app:
+
+* Link JavaFX statically with https://github.com/HebiRobotics/staticfx[StaticFX] (`us.hebi.graalvm/jfx-static-feature` and `us.hebi.graalvm/jfx-static-libs`).
+The version of `jfx-static-libs` must match your JavaFX version exactly.
+* cljfx namespaces touch JavaFX controls when they load, which needs a running toolkit, so they can't be initialized at build time.
+Initialize only Clojure and a small launcher namespace at build time (`--initialize-at-build-time=clojure,launcher`), and load the app with `requiring-resolve` once JavaFX has started.
+* Start JavaFX with `Application/launch` from a `gen-class` subclass of `javafx.application.Application`, and set the `cljfx.skip-javafx-initialization` property to `true`.
+In a native executable on macOS, `Platform/startup` fails because it needs the main thread to run a `CFRunLoop`.
+* cljfx resolves each `:fx/type` lazily with `requiring-resolve`.
+AOT compile the component namespaces your views use (`cljfx.fx.button`, `cljfx.fx.v-box`, and so on), and never choose an `:fx/type` dynamically.
+* Clojure finds compiled namespaces and imported classes by name at run time.
+Register the `+__init+` classes and every class referenced by the compiled code for reflection, and the `+__init.class+` files as resources.
+* JavaFX must start during AOT compilation, so on a Linux machine without a display build under `xvfb-run`.
+
+Here is a minimal https://github.com/tanrax/cljfx-native-image[cljfx native-image example] with GitHub Actions workflows for the three systems, and a real app built this way: https://git.andros.dev/org-social/desktop[Org Social desktop].
+The article https://en.andros.dev/blog/c5795b91/native-desktop-apps-with-clojure-cljfx-and-graalvm-macos-linux-and-windows/[Native desktop apps with Clojure, cljfx and GraalVM] walks through the build step by step.
+
 === GraalVM development builds
 
 Development builds of GraalVM can be found https://github.com/graalvm/graalvm-ce-dev-builds/releases[here].
